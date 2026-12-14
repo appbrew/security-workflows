@@ -1,0 +1,34 @@
+# workflow 内のスクリプトのテスト（tests/*.cjs）を PR で回す。
+# betterleaks.yml の inline script を変える PR で、テストが落ちていることに気づけるようにするため。
+# テストは action を動かさないので、action の更新（Dependabot の PR など）の互換性は確かめられない。
+name: Test
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Run tests
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # actions/github-script v8 の実行環境（node24）に合わせる。
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Run tests
+        run: node --test tests/*.cjs

@@ -88,3 +88,12 @@ Betterleaks はバイナリのファイルを読み飛ばすので、証明書�
 ```sh
 node --test tests/key-files.test.cjs
 ```
+
+## テストの CI（`.github/workflows/test.yml`）
+
+このリポジトリへの PR で `node --test tests/*.cjs` を実行します。
+workflow 内のスクリプトを変える PR で、テストが落ちればこのジョブが失敗します。
+
+テストは workflow 内のスクリプトを取り出し、`core` や `github` を差し替えて Node.js で実行します。
+そのため、`actions/github-script` などの action 自体の互換性（渡される API やランタイムの変化）はこのテストでは確かめられません。
+action の major 更新では、リリースノートを読んで変更点を確かめてください。
