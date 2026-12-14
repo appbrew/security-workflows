@@ -1,5 +1,6 @@
 # workflow 内のスクリプトのテスト（tests/*.cjs）を PR で回す。
-# Dependabot が actions の更新 PR を出したときに、テストが落ちる変更を見逃さないようにするため。
+# betterleaks.yml の inline script を変える PR で、テストが落ちていることに気づけるようにするため。
+# テストは action を動かさないので、action の更新（Dependabot の PR など）の互換性は確かめられない。
 name: Test
 
 on:
