@@ -88,3 +88,8 @@ Betterleaks はバイナリのファイルを読み飛ばすので、証明書�
 ```sh
 node --test tests/key-files.test.cjs
 ```
+
+## テストの CI（`.github/workflows/test.yml`）
+
+このリポジトリへの PR で `node --test tests/*.cjs` を実行します。
+Dependabot による actions の更新 PR でも、テストが落ちればこのジョブが失敗します。
